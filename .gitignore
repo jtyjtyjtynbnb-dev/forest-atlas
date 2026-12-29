@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+*.sqlite*
+*.db*
+*.log
+.streamlit/secrets.toml
+
+# 本地研究副本与历史备份
+.repo_research/
+无用功/
+
+# 临时截图产物
+/--selector
+

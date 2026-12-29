@@ -1,0 +1,2032 @@
+{
+ "schema_version": 2,
+ "rules_version": "knowledge-v2",
+ "nodes": [
+  {
+   "id": "python-basics",
+   "name": "Python 语法基础",
+   "category": "基础语法",
+   "difficulty": 1,
+   "estimated_minutes": 30,
+   "description": "变量、控制流、函数定义与模块导入。",
+   "keywords": [
+    "python",
+    "语法"
+   ]
+  },
+  {
+   "id": "comprehensions",
+   "name": "推导式与生成器表达式",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "列表/字典/集合推导式和生成器表达式。",
+   "keywords": [
+    "comprehension",
+    "推导式"
+   ]
+  },
+  {
+   "id": "exceptions",
+   "name": "异常处理",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 30,
+   "description": "try/except/finally、raise 与异常链 raise ... from。",
+   "keywords": [
+    "exception",
+    "异常",
+    "错误处理"
+   ]
+  },
+  {
+   "id": "custom-exceptions",
+   "name": "自定义异常层次",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "继承 Exception 设计业务异常类，按层次捕获。",
+   "keywords": [
+    "error",
+    "exception",
+    "异常"
+   ]
+  },
+  {
+   "id": "type-hints",
+   "name": "类型标注与泛型",
+   "category": "基础语法",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "typing 模块、TypeVar、ParamSpec、Protocol 等静态类型工具。",
+   "keywords": [
+    "typing",
+    "typevar",
+    "paramspec",
+    "泛型"
+   ]
+  },
+  {
+   "id": "regex",
+   "name": "正则表达式",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 30,
+   "description": "re 模块编译、匹配与分组。",
+   "keywords": [
+    "regex",
+    "pattern",
+    "正则"
+   ]
+  },
+  {
+   "id": "datetime-handling",
+   "name": "日期时间处理",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "datetime/date、时区与 ISO 格式序列化。",
+   "keywords": [
+    "datetime",
+    "timezone",
+    "utc",
+    "时区"
+   ]
+  },
+  {
+   "id": "decimal-money",
+   "name": "精确小数与金额计算",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "Decimal 精确运算与舍入，避免浮点误差。",
+   "keywords": [
+    "decimal",
+    "money",
+    "cents",
+    "金额"
+   ]
+  },
+  {
+   "id": "walrus",
+   "name": "海象运算符",
+   "category": "基础语法",
+   "difficulty": 2,
+   "estimated_minutes": 10,
+   "description": "赋值表达式 :=，在条件中同时赋值。",
+   "keywords": [
+    "walrus",
+    "海象"
+   ]
+  },
+  {
+   "id": "pattern-matching",
+   "name": "结构化模式匹配",
+   "category": "基础语法",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "match/case 语句与模式。",
+   "keywords": [
+    "模式匹配"
+   ]
+  },
+  {
+   "id": "oop-basics",
+   "name": "类与对象",
+   "category": "面向对象",
+   "difficulty": 2,
+   "estimated_minutes": 30,
+   "description": "类定义、实例属性、方法与 self。",
+   "keywords": [
+    "class",
+    "instance",
+    "面向对象"
+   ]
+  },
+  {
+   "id": "inheritance",
+   "name": "继承与多态",
+   "category": "面向对象",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "子类化项目内基类、方法重写、super() 调用与多重继承。",
+   "keywords": [
+    "inheritance",
+    "subclass",
+    "super",
+    "继承"
+   ]
+  },
+  {
+   "id": "abstract-classes",
+   "name": "抽象基类与接口",
+   "category": "面向对象",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "abc.ABC 与 abstractmethod 定义接口契约。",
+   "keywords": [
+    "abstract",
+    "interface",
+    "抽象",
+    "接口"
+   ]
+  },
+  {
+   "id": "dataclasses",
+   "name": "数据类",
+   "category": "面向对象",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "@dataclass、field(default_factory)、frozen 不可变对象。",
+   "keywords": [
+    "dataclass",
+    "数据类"
+   ]
+  },
+  {
+   "id": "properties",
+   "name": "属性访问器",
+   "category": "面向对象",
+   "difficulty": 2,
+   "estimated_minutes": 15,
+   "description": "@property 计算属性与只读访问。",
+   "keywords": [
+    "property",
+    "属性"
+   ]
+  },
+  {
+   "id": "dunder-methods",
+   "name": "魔术方法与运算符重载",
+   "category": "面向对象",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "__add__、__lt__、__str__ 等协议方法，total_ordering。",
+   "keywords": [
+    "operator",
+    "dunder",
+    "运算符重载"
+   ]
+  },
+  {
+   "id": "class-methods",
+   "name": "类方法与静态方法",
+   "category": "面向对象",
+   "difficulty": 2,
+   "estimated_minutes": 15,
+   "description": "@classmethod 替代构造器与 @staticmethod。",
+   "keywords": [
+    "classmethod",
+    "staticmethod",
+    "类方法"
+   ]
+  },
+  {
+   "id": "enums",
+   "name": "枚举",
+   "category": "面向对象",
+   "difficulty": 2,
+   "estimated_minutes": 15,
+   "description": "enum.Enum 与 auto() 定义有限取值。",
+   "keywords": [
+    "enum",
+    "枚举"
+   ]
+  },
+  {
+   "id": "closures",
+   "name": "闭包与嵌套函数",
+   "category": "函数式与元编程",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "内部函数捕获外层变量，返回函数。",
+   "keywords": [
+    "closure",
+    "nested",
+    "闭包"
+   ]
+  },
+  {
+   "id": "decorators",
+   "name": "装饰器",
+   "category": "函数式与元编程",
+   "difficulty": 3,
+   "estimated_minutes": 40,
+   "description": "函数装饰器、带参数装饰器与 functools.wraps。",
+   "keywords": [
+    "decorator",
+    "wrapper",
+    "wraps",
+    "装饰器"
+   ]
+  },
+  {
+   "id": "generators",
+   "name": "生成器与迭代器",
+   "category": "函数式与元编程",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "yield、yield from 与惰性迭代。",
+   "keywords": [
+    "generator",
+    "iterator",
+    "yield",
+    "生成器"
+   ]
+  },
+  {
+   "id": "context-managers",
+   "name": "上下文管理器",
+   "category": "函数式与元编程",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "with 语句、contextmanager 与资源自动释放。",
+   "keywords": [
+    "context",
+    "contextmanager",
+    "上下文管理"
+   ]
+  },
+  {
+   "id": "lambda-functional",
+   "name": "Lambda 与高阶函数",
+   "category": "函数式与元编程",
+   "difficulty": 2,
+   "estimated_minutes": 15,
+   "description": "lambda 表达式、key 函数与 sorted/map/filter。",
+   "keywords": [
+    "lambda",
+    "高阶函数"
+   ]
+  },
+  {
+   "id": "memoization",
+   "name": "缓存与记忆化",
+   "category": "函数式与元编程",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "functools.lru_cache/cache 缓存纯函数结果。",
+   "keywords": [
+    "cache",
+    "memoize",
+    "lru",
+    "缓存"
+   ]
+  },
+  {
+   "id": "itertools-functools",
+   "name": "itertools 与 functools",
+   "category": "函数式与元编程",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "count、chain、groupby、partial 等标准工具。",
+   "keywords": [
+    "itertools",
+    "functools"
+   ]
+  },
+  {
+   "id": "threading-locks",
+   "name": "线程与锁",
+   "category": "并发",
+   "difficulty": 4,
+   "estimated_minutes": 40,
+   "description": "threading.Thread、Lock/RLock 保护共享状态。",
+   "keywords": [
+    "thread",
+    "lock",
+    "rlock",
+    "线程安全",
+    "锁"
+   ]
+  },
+  {
+   "id": "asyncio",
+   "name": "异步编程 asyncio",
+   "category": "并发",
+   "difficulty": 4,
+   "estimated_minutes": 45,
+   "description": "async/await、事件循环、gather 并发与超时控制。",
+   "keywords": [
+    "async",
+    "await",
+    "asyncio",
+    "异步"
+   ]
+  },
+  {
+   "id": "async-generators",
+   "name": "异步生成器",
+   "category": "并发",
+   "difficulty": 4,
+   "estimated_minutes": 20,
+   "description": "async def 中的 yield 与 async for。",
+   "keywords": [
+    "async",
+    "generator",
+    "异步生成器"
+   ]
+  },
+  {
+   "id": "multiprocessing",
+   "name": "多进程与进程池",
+   "category": "并发",
+   "difficulty": 4,
+   "estimated_minutes": 40,
+   "description": "multiprocessing、concurrent.futures 并行计算。",
+   "keywords": [
+    "process",
+    "pool",
+    "executor",
+    "多进程"
+   ]
+  },
+  {
+   "id": "recursion",
+   "name": "递归",
+   "category": "算法与数据结构",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "函数调用自身，基线条件与递归展开。",
+   "keywords": [
+    "recursion",
+    "recursive",
+    "递归"
+   ]
+  },
+  {
+   "id": "binary-search",
+   "name": "二分查找",
+   "category": "算法与数据结构",
+   "difficulty": 2,
+   "estimated_minutes": 25,
+   "description": "有序序列上的对数时间查找，bisect 模块。",
+   "keywords": [
+    "binary",
+    "bisect",
+    "二分"
+   ]
+  },
+  {
+   "id": "sorting",
+   "name": "排序算法",
+   "category": "算法与数据结构",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "归并、快速排序与稳定性；sorted 的 key 参数。",
+   "keywords": [
+    "sort",
+    "merge",
+    "排序",
+    "归并"
+   ]
+  },
+  {
+   "id": "graph-traversal",
+   "name": "图遍历 BFS/DFS",
+   "category": "算法与数据结构",
+   "difficulty": 3,
+   "estimated_minutes": 40,
+   "description": "广度优先、深度优先搜索与环检测。",
+   "keywords": [
+    "bfs",
+    "dfs",
+    "graph",
+    "traversal",
+    "广度优先",
+    "深度优先"
+   ]
+  },
+  {
+   "id": "shortest-path",
+   "name": "最短路径",
+   "category": "算法与数据结构",
+   "difficulty": 4,
+   "estimated_minutes": 40,
+   "description": "Dijkstra 与堆优化优先队列。",
+   "keywords": [
+    "dijkstra",
+    "shortest",
+    "最短路径"
+   ]
+  },
+  {
+   "id": "dynamic-programming",
+   "name": "动态规划",
+   "category": "算法与数据结构",
+   "difficulty": 4,
+   "estimated_minutes": 50,
+   "description": "状态定义、转移方程、记忆化与滚动数组，如背包与编辑距离。",
+   "keywords": [
+    "dynamic",
+    "programming",
+    "knapsack",
+    "动态规划",
+    "背包",
+    "编辑距离"
+   ]
+  },
+  {
+   "id": "heap-priority-queue",
+   "name": "堆与优先队列",
+   "category": "算法与数据结构",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "heapq 维护最小堆。",
+   "keywords": [
+    "heap",
+    "heapq",
+    "priority",
+    "堆"
+   ]
+  },
+  {
+   "id": "hash-collections",
+   "name": "高级容器",
+   "category": "算法与数据结构",
+   "difficulty": 2,
+   "estimated_minutes": 20,
+   "description": "deque、defaultdict、Counter、OrderedDict 等容器。",
+   "keywords": [
+    "deque",
+    "defaultdict",
+    "容器"
+   ]
+  },
+  {
+   "id": "strategy-pattern",
+   "name": "策略模式",
+   "category": "设计模式",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "把可互换的算法封装成同一接口的不同实现。",
+   "keywords": [
+    "strategy",
+    "策略"
+   ]
+  },
+  {
+   "id": "factory-pattern",
+   "name": "工厂模式",
+   "category": "设计模式",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "由工厂根据参数创建具体对象，调用方不依赖具体类。",
+   "keywords": [
+    "factory",
+    "registry",
+    "工厂"
+   ]
+  },
+  {
+   "id": "observer-pattern",
+   "name": "观察者模式",
+   "category": "设计模式",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "发布-订阅：主题变化时通知所有订阅者。",
+   "keywords": [
+    "observer",
+    "subscribe",
+    "publish",
+    "subscriber",
+    "观察者",
+    "订阅"
+   ]
+  },
+  {
+   "id": "repository-pattern",
+   "name": "仓储模式",
+   "category": "设计模式",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "用接口隔离领域对象与持久化细节。",
+   "keywords": [
+    "repository",
+    "仓储"
+   ]
+  },
+  {
+   "id": "state-machine",
+   "name": "状态机",
+   "category": "设计模式",
+   "difficulty": 3,
+   "estimated_minutes": 25,
+   "description": "显式的状态集合与合法流转。",
+   "keywords": [
+    "transition",
+    "status",
+    "状态机",
+    "流转"
+   ]
+  },
+  {
+   "id": "layered-architecture",
+   "name": "分层架构与应用服务",
+   "category": "架构",
+   "difficulty": 4,
+   "estimated_minutes": 40,
+   "description": "应用服务编排领域对象与基础设施，依赖只指向内层。",
+   "keywords": [
+    "service",
+    "application",
+    "分层",
+    "应用服务"
+   ]
+  },
+  {
+   "id": "dependency-injection",
+   "name": "依赖注入",
+   "category": "架构",
+   "difficulty": 3,
+   "estimated_minutes": 20,
+   "description": "通过构造参数传入协作者，便于替换与测试。",
+   "keywords": [
+    "injection",
+    "dependency",
+    "依赖注入"
+   ]
+  },
+  {
+   "id": "retry-resilience",
+   "name": "重试与容错",
+   "category": "架构",
+   "difficulty": 3,
+   "estimated_minutes": 20,
+   "description": "对瞬时故障重试、超时与降级。",
+   "keywords": [
+    "retry",
+    "resilience",
+    "重试",
+    "容错"
+   ]
+  },
+  {
+   "id": "domain-events",
+   "name": "领域事件",
+   "category": "架构",
+   "difficulty": 4,
+   "estimated_minutes": 25,
+   "description": "把业务状态变化建模为事件并发布。",
+   "keywords": [
+    "event",
+    "事件",
+    "领域事件"
+   ]
+  },
+  {
+   "id": "sqlite",
+   "name": "SQLite 与 DB-API",
+   "category": "存储与中间件",
+   "difficulty": 2,
+   "estimated_minutes": 30,
+   "description": "sqlite3 连接、参数化 SQL、游标与事务。",
+   "keywords": [
+    "sqlite",
+    "sql",
+    "cursor",
+    "数据库"
+   ]
+  },
+  {
+   "id": "sqlalchemy",
+   "name": "SQLAlchemy ORM",
+   "category": "存储与中间件",
+   "difficulty": 4,
+   "estimated_minutes": 50,
+   "description": "Engine、Session 与 ORM 映射。",
+   "keywords": [
+    "sqlalchemy",
+    "orm"
+   ]
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "category": "存储与中间件",
+   "difficulty": 3,
+   "estimated_minutes": 30,
+   "description": "Redis 连接与常用数据结构；仅导入不代表使用了缓存或分布式锁。",
+   "keywords": [
+    "redis"
+   ]
+  },
+  {
+   "id": "json-serialization",
+   "name": "JSON 序列化",
+   "category": "存储与中间件",
+   "difficulty": 1,
+   "estimated_minutes": 15,
+   "description": "json.dumps/loads 与对象序列化。",
+   "keywords": [
+    "json",
+    "serialize",
+    "序列化"
+   ]
+  },
+  {
+   "id": "http-clients",
+   "name": "HTTP 请求",
+   "category": "存储与中间件",
+   "difficulty": 2,
+   "estimated_minutes": 25,
+   "description": "requests/httpx/urllib 发起 HTTP 请求。",
+   "keywords": [
+    "http",
+    "request",
+    "api"
+   ]
+  },
+  {
+   "id": "web-frameworks",
+   "name": "Web 框架",
+   "category": "存储与中间件",
+   "difficulty": 3,
+   "estimated_minutes": 45,
+   "description": "Flask、FastAPI、Django 的路由与请求处理。",
+   "keywords": [
+    "flask",
+    "fastapi",
+    "django"
+   ]
+  },
+  {
+   "id": "data-analysis",
+   "name": "数值计算与数据分析",
+   "category": "存储与中间件",
+   "difficulty": 3,
+   "estimated_minutes": 45,
+   "description": "NumPy 数组与 pandas DataFrame。",
+   "keywords": [
+    "numpy",
+    "pandas",
+    "dataframe"
+   ]
+  },
+  {
+   "id": "task-queue",
+   "name": "任务队列",
+   "category": "存储与中间件",
+   "difficulty": 4,
+   "estimated_minutes": 40,
+   "description": "Celery 异步任务与消息队列。",
+   "keywords": [
+    "celery",
+    "broker",
+    "任务队列"
+   ]
+  },
+  {
+   "id": "logging",
+   "name": "日志",
+   "category": "工程实践",
+   "difficulty": 1,
+   "estimated_minutes": 15,
+   "description": "logging 模块、模块级 logger 与日志级别。",
+   "keywords": [
+    "logging",
+    "logger",
+    "日志"
+   ]
+  },
+  {
+   "id": "unit-testing",
+   "name": "单元测试 pytest",
+   "category": "工程实践",
+   "difficulty": 2,
+   "estimated_minutes": 30,
+   "description": "pytest 测试函数、断言与 raises。",
+   "keywords": [
+    "test",
+    "pytest",
+    "assert",
+    "测试"
+   ]
+  },
+  {
+   "id": "test-fixtures",
+   "name": "测试夹具与参数化",
+   "category": "工程实践",
+   "difficulty": 3,
+   "estimated_minutes": 20,
+   "description": "pytest.fixture 与 parametrize。",
+   "keywords": [
+    "fixture",
+    "parametrize",
+    "夹具"
+   ]
+  },
+  {
+   "id": "pathlib-files",
+   "name": "文件读写与 pathlib",
+   "category": "工程实践",
+   "difficulty": 1,
+   "estimated_minutes": 15,
+   "description": "pathlib.Path 与文本/二进制读写。",
+   "keywords": [
+    "pathlib",
+    "file",
+    "文件"
+   ]
+  },
+  {
+   "id": "performance-timing",
+   "name": "性能计时",
+   "category": "工程实践",
+   "difficulty": 2,
+   "estimated_minutes": 15,
+   "description": "time.perf_counter 计时与性能观测。",
+   "keywords": [
+    "perf",
+    "timing",
+    "耗时",
+    "性能"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "comprehension",
+   "predicate": "syntax",
+   "value": "Comprehension",
+   "knowledge_id": "comprehensions",
+   "reason": "使用推导式。",
+   "weight": 0.4
+  },
+  {
+   "id": "try",
+   "predicate": "syntax",
+   "value": "Try",
+   "knowledge_id": "exceptions",
+   "reason": "包含 try/except 异常处理。",
+   "weight": 0.9
+  },
+  {
+   "id": "raise",
+   "predicate": "syntax",
+   "value": "Raise",
+   "knowledge_id": "exceptions",
+   "reason": "主动抛出异常。",
+   "weight": 0.4
+  },
+  {
+   "id": "base-exception",
+   "predicate": "base",
+   "value": "Exception",
+   "knowledge_id": "custom-exceptions",
+   "reason": "继承 Exception 定义业务异常。",
+   "weight": 0.95
+  },
+  {
+   "id": "base-value-error",
+   "predicate": "base",
+   "value": "ValueError",
+   "knowledge_id": "custom-exceptions",
+   "reason": "继承内置异常类型。",
+   "weight": 0.9
+  },
+  {
+   "id": "base-lookup-error",
+   "predicate": "base",
+   "value": "LookupError",
+   "knowledge_id": "custom-exceptions",
+   "reason": "继承内置异常类型。",
+   "weight": 0.9
+  },
+  {
+   "id": "typevar",
+   "predicate": "call",
+   "value": "typing.TypeVar",
+   "knowledge_id": "type-hints",
+   "reason": "定义类型变量。",
+   "weight": 0.9
+  },
+  {
+   "id": "paramspec",
+   "predicate": "call",
+   "value": "typing.ParamSpec",
+   "knowledge_id": "type-hints",
+   "reason": "定义参数规格 ParamSpec。",
+   "weight": 0.95
+  },
+  {
+   "id": "protocol",
+   "predicate": "base",
+   "value": "typing.Protocol",
+   "knowledge_id": "type-hints",
+   "reason": "定义结构化类型 Protocol。",
+   "weight": 0.9
+  },
+  {
+   "id": "typing-import",
+   "predicate": "import",
+   "value": "typing",
+   "knowledge_id": "type-hints",
+   "reason": "导入 typing 模块。",
+   "weight": 0.5
+  },
+  {
+   "id": "re-compile",
+   "predicate": "call",
+   "value": "re.compile",
+   "knowledge_id": "regex",
+   "reason": "编译正则表达式。",
+   "weight": 0.9
+  },
+  {
+   "id": "re-functions",
+   "predicate": "call",
+   "value": "re",
+   "knowledge_id": "regex",
+   "reason": "调用 re 模块函数。",
+   "weight": 0.85,
+   "match": "prefix"
+  },
+  {
+   "id": "regex-match",
+   "predicate": "call",
+   "value": "PATTERN.match",
+   "knowledge_id": "regex",
+   "reason": "调用已编译正则的 match。",
+   "weight": 0.7,
+   "match": "suffix"
+  },
+  {
+   "id": "datetime-call",
+   "predicate": "call",
+   "value": "datetime",
+   "knowledge_id": "datetime-handling",
+   "reason": "调用 datetime 模块 API。",
+   "weight": 0.8,
+   "match": "prefix"
+  },
+  {
+   "id": "decimal",
+   "predicate": "call",
+   "value": "decimal.Decimal",
+   "knowledge_id": "decimal-money",
+   "reason": "使用 Decimal 精确运算。",
+   "weight": 0.9
+  },
+  {
+   "id": "walrus",
+   "predicate": "syntax",
+   "value": "NamedExpr",
+   "knowledge_id": "walrus",
+   "reason": "使用海象运算符。",
+   "weight": 0.95
+  },
+  {
+   "id": "match",
+   "predicate": "syntax",
+   "value": "Match",
+   "knowledge_id": "pattern-matching",
+   "reason": "使用 match/case。",
+   "weight": 0.95
+  },
+  {
+   "id": "class-def",
+   "predicate": "syntax",
+   "value": "ClassDef",
+   "knowledge_id": "oop-basics",
+   "reason": "定义类。",
+   "weight": 0.4
+  },
+  {
+   "id": "project-inheritance",
+   "predicate": "syntax",
+   "value": "ProjectInheritance",
+   "knowledge_id": "inheritance",
+   "reason": "继承项目内的基类。",
+   "weight": 0.9
+  },
+  {
+   "id": "super-call",
+   "predicate": "call",
+   "value": "super",
+   "knowledge_id": "inheritance",
+   "reason": "调用 super() 访问父类实现。",
+   "weight": 0.9
+  },
+  {
+   "id": "abc-base",
+   "predicate": "base",
+   "value": "abc.ABC",
+   "knowledge_id": "abstract-classes",
+   "reason": "继承 abc.ABC。",
+   "weight": 0.95
+  },
+  {
+   "id": "abstractmethod",
+   "predicate": "decorator",
+   "value": "abc.abstractmethod",
+   "knowledge_id": "abstract-classes",
+   "reason": "声明抽象方法。",
+   "weight": 0.95
+  },
+  {
+   "id": "dataclass",
+   "predicate": "decorator",
+   "value": "dataclasses.dataclass",
+   "knowledge_id": "dataclasses",
+   "reason": "使用 @dataclass。",
+   "weight": 0.95
+  },
+  {
+   "id": "dataclass-field",
+   "predicate": "call",
+   "value": "dataclasses.field",
+   "knowledge_id": "dataclasses",
+   "reason": "使用 dataclasses.field。",
+   "weight": 0.9
+  },
+  {
+   "id": "dataclass-asdict",
+   "predicate": "call",
+   "value": "dataclasses.asdict",
+   "knowledge_id": "dataclasses",
+   "reason": "使用 dataclasses.asdict。",
+   "weight": 0.8
+  },
+  {
+   "id": "property",
+   "predicate": "decorator",
+   "value": "property",
+   "knowledge_id": "properties",
+   "reason": "定义 @property 属性。",
+   "weight": 0.95
+  },
+  {
+   "id": "special-method",
+   "predicate": "syntax",
+   "value": "SpecialMethod",
+   "knowledge_id": "dunder-methods",
+   "reason": "实现运算符/协议魔术方法。",
+   "weight": 0.9
+  },
+  {
+   "id": "total-ordering",
+   "predicate": "decorator",
+   "value": "functools.total_ordering",
+   "knowledge_id": "dunder-methods",
+   "reason": "用 total_ordering 补全比较运算。",
+   "weight": 0.9
+  },
+  {
+   "id": "classmethod",
+   "predicate": "decorator",
+   "value": "classmethod",
+   "knowledge_id": "class-methods",
+   "reason": "定义类方法。",
+   "weight": 0.9
+  },
+  {
+   "id": "staticmethod",
+   "predicate": "decorator",
+   "value": "staticmethod",
+   "knowledge_id": "class-methods",
+   "reason": "定义静态方法。",
+   "weight": 0.9
+  },
+  {
+   "id": "enum-base",
+   "predicate": "base",
+   "value": "enum.Enum",
+   "knowledge_id": "enums",
+   "reason": "继承 enum.Enum。",
+   "weight": 0.95
+  },
+  {
+   "id": "enum-auto",
+   "predicate": "call",
+   "value": "enum.auto",
+   "knowledge_id": "enums",
+   "reason": "使用 enum.auto()。",
+   "weight": 0.8
+  },
+  {
+   "id": "nested-function",
+   "predicate": "syntax",
+   "value": "NestedFunction",
+   "knowledge_id": "closures",
+   "reason": "在函数内部定义函数。",
+   "weight": 0.85
+  },
+  {
+   "id": "functools-wraps",
+   "predicate": "decorator",
+   "value": "functools.wraps",
+   "knowledge_id": "decorators",
+   "reason": "用 functools.wraps 编写装饰器。",
+   "weight": 0.95
+  },
+  {
+   "id": "project-decorator",
+   "predicate": "decorator",
+   "value": "bookstore",
+   "knowledge_id": "decorators",
+   "reason": "使用项目自定义装饰器。",
+   "weight": 0.6,
+   "match": "prefix"
+  },
+  {
+   "id": "yield",
+   "predicate": "syntax",
+   "value": "Yield",
+   "knowledge_id": "generators",
+   "reason": "使用 yield 产出值。",
+   "weight": 0.9
+  },
+  {
+   "id": "contextmanager",
+   "predicate": "decorator",
+   "value": "contextlib.contextmanager",
+   "knowledge_id": "context-managers",
+   "reason": "用 contextmanager 定义上下文管理器。",
+   "weight": 0.95
+  },
+  {
+   "id": "closing",
+   "predicate": "call",
+   "value": "contextlib.closing",
+   "knowledge_id": "context-managers",
+   "reason": "用 closing 保证资源释放。",
+   "weight": 0.85
+  },
+  {
+   "id": "with",
+   "predicate": "syntax",
+   "value": "With",
+   "knowledge_id": "context-managers",
+   "reason": "使用 with 语句管理资源。",
+   "weight": 0.4
+  },
+  {
+   "id": "lambda",
+   "predicate": "syntax",
+   "value": "Lambda",
+   "knowledge_id": "lambda-functional",
+   "reason": "使用 lambda 表达式。",
+   "weight": 0.9
+  },
+  {
+   "id": "lru-cache",
+   "predicate": "decorator",
+   "value": "functools.lru_cache",
+   "knowledge_id": "memoization",
+   "reason": "用 lru_cache 缓存结果。",
+   "weight": 0.95
+  },
+  {
+   "id": "functools-cache",
+   "predicate": "decorator",
+   "value": "functools.cache",
+   "knowledge_id": "memoization",
+   "reason": "用 functools.cache 缓存结果。",
+   "weight": 0.95
+  },
+  {
+   "id": "itertools",
+   "predicate": "call",
+   "value": "itertools",
+   "knowledge_id": "itertools-functools",
+   "reason": "调用 itertools 工具。",
+   "weight": 0.85,
+   "match": "prefix"
+  },
+  {
+   "id": "functools-partial",
+   "predicate": "call",
+   "value": "functools.partial",
+   "knowledge_id": "itertools-functools",
+   "reason": "使用 functools.partial。",
+   "weight": 0.85
+  },
+  {
+   "id": "thread-lock",
+   "predicate": "call",
+   "value": "threading.Lock",
+   "knowledge_id": "threading-locks",
+   "reason": "创建互斥锁。",
+   "weight": 0.95
+  },
+  {
+   "id": "thread-rlock",
+   "predicate": "call",
+   "value": "threading.RLock",
+   "knowledge_id": "threading-locks",
+   "reason": "创建可重入锁。",
+   "weight": 0.95
+  },
+  {
+   "id": "thread-thread",
+   "predicate": "call",
+   "value": "threading.Thread",
+   "knowledge_id": "threading-locks",
+   "reason": "创建线程。",
+   "weight": 0.95
+  },
+  {
+   "id": "threading-import",
+   "predicate": "import",
+   "value": "threading",
+   "knowledge_id": "threading-locks",
+   "reason": "导入 threading。",
+   "weight": 0.5
+  },
+  {
+   "id": "async-def",
+   "predicate": "syntax",
+   "value": "AsyncFunctionDef",
+   "knowledge_id": "asyncio",
+   "reason": "定义协程 async def。",
+   "weight": 0.9
+  },
+  {
+   "id": "await",
+   "predicate": "syntax",
+   "value": "Await",
+   "knowledge_id": "asyncio",
+   "reason": "使用 await。",
+   "weight": 0.9
+  },
+  {
+   "id": "asyncio-call",
+   "predicate": "call",
+   "value": "asyncio",
+   "knowledge_id": "asyncio",
+   "reason": "调用 asyncio API。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "async-for",
+   "predicate": "syntax",
+   "value": "AsyncFor",
+   "knowledge_id": "async-generators",
+   "reason": "使用 async for。",
+   "weight": 0.9
+  },
+  {
+   "id": "multiprocessing",
+   "predicate": "call",
+   "value": "multiprocessing",
+   "knowledge_id": "multiprocessing",
+   "reason": "调用 multiprocessing。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "futures",
+   "predicate": "call",
+   "value": "concurrent.futures",
+   "knowledge_id": "multiprocessing",
+   "reason": "使用 concurrent.futures 执行器。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "exception-subclass",
+   "predicate": "syntax",
+   "value": "ExceptionSubclass",
+   "knowledge_id": "custom-exceptions",
+   "reason": "类间接继承自异常类型。",
+   "weight": 0.95
+  },
+  {
+   "id": "async-generator",
+   "predicate": "syntax",
+   "value": "AsyncGenerator",
+   "knowledge_id": "async-generators",
+   "reason": "协程中使用 yield，构成异步生成器。",
+   "weight": 0.95
+  },
+  {
+   "id": "recursion",
+   "predicate": "syntax",
+   "value": "Recursion",
+   "knowledge_id": "recursion",
+   "reason": "函数直接递归调用自身。",
+   "weight": 0.95
+  },
+  {
+   "id": "bisect",
+   "predicate": "call",
+   "value": "bisect",
+   "knowledge_id": "binary-search",
+   "reason": "使用 bisect 二分查找。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "sorted",
+   "predicate": "call",
+   "value": "sorted",
+   "knowledge_id": "sorting",
+   "reason": "调用 sorted 排序。",
+   "weight": 0.4
+  },
+  {
+   "id": "deque",
+   "predicate": "call",
+   "value": "collections.deque",
+   "knowledge_id": "hash-collections",
+   "reason": "使用双端队列 deque。",
+   "weight": 0.9
+  },
+  {
+   "id": "defaultdict",
+   "predicate": "call",
+   "value": "collections.defaultdict",
+   "knowledge_id": "hash-collections",
+   "reason": "使用 defaultdict。",
+   "weight": 0.9
+  },
+  {
+   "id": "counter",
+   "predicate": "call",
+   "value": "collections.Counter",
+   "knowledge_id": "hash-collections",
+   "reason": "使用 Counter 计数。",
+   "weight": 0.9
+  },
+  {
+   "id": "heapq",
+   "predicate": "call",
+   "value": "heapq",
+   "knowledge_id": "heap-priority-queue",
+   "reason": "使用 heapq 维护堆。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "sqlite-connect",
+   "predicate": "call",
+   "value": "sqlite3.connect",
+   "knowledge_id": "sqlite",
+   "reason": "调用 sqlite3.connect。",
+   "weight": 0.95
+  },
+  {
+   "id": "sqlite-import",
+   "predicate": "import",
+   "value": "sqlite3",
+   "knowledge_id": "sqlite",
+   "reason": "导入 sqlite3。",
+   "weight": 0.6
+  },
+  {
+   "id": "sql-execute",
+   "predicate": "call",
+   "value": "execute",
+   "knowledge_id": "sqlite",
+   "reason": "执行 SQL 语句。",
+   "weight": 0.6,
+   "match": "suffix"
+  },
+  {
+   "id": "cursor-fetch",
+   "predicate": "call",
+   "value": "fetchmany",
+   "knowledge_id": "sqlite",
+   "reason": "游标分批读取结果。",
+   "weight": 0.8,
+   "match": "suffix"
+  },
+  {
+   "id": "sqlalchemy",
+   "predicate": "import",
+   "value": "sqlalchemy",
+   "knowledge_id": "sqlalchemy",
+   "reason": "导入 SQLAlchemy。",
+   "weight": 0.7,
+   "match": "prefix"
+  },
+  {
+   "id": "sqlalchemy-call",
+   "predicate": "call",
+   "value": "sqlalchemy",
+   "knowledge_id": "sqlalchemy",
+   "reason": "调用 SQLAlchemy API。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "redis-import",
+   "predicate": "import",
+   "value": "redis",
+   "knowledge_id": "redis",
+   "reason": "仅证明导入 Redis 客户端，不证明缓存或分布式锁。",
+   "weight": 0.6,
+   "match": "prefix"
+  },
+  {
+   "id": "redis-call",
+   "predicate": "call",
+   "value": "redis",
+   "knowledge_id": "redis",
+   "reason": "调用 Redis 客户端。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "json-dumps",
+   "predicate": "call",
+   "value": "json.dumps",
+   "knowledge_id": "json-serialization",
+   "reason": "序列化为 JSON。",
+   "weight": 0.9
+  },
+  {
+   "id": "json-loads",
+   "predicate": "call",
+   "value": "json.loads",
+   "knowledge_id": "json-serialization",
+   "reason": "解析 JSON。",
+   "weight": 0.9
+  },
+  {
+   "id": "requests",
+   "predicate": "call",
+   "value": "requests",
+   "knowledge_id": "http-clients",
+   "reason": "调用 requests 发起 HTTP 请求。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "httpx",
+   "predicate": "call",
+   "value": "httpx",
+   "knowledge_id": "http-clients",
+   "reason": "调用 httpx 发起 HTTP 请求。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "urllib",
+   "predicate": "call",
+   "value": "urllib.request",
+   "knowledge_id": "http-clients",
+   "reason": "调用 urllib.request。",
+   "weight": 0.85,
+   "match": "prefix"
+  },
+  {
+   "id": "flask",
+   "predicate": "import",
+   "value": "flask",
+   "knowledge_id": "web-frameworks",
+   "reason": "导入 Flask。",
+   "weight": 0.7,
+   "match": "prefix"
+  },
+  {
+   "id": "fastapi",
+   "predicate": "import",
+   "value": "fastapi",
+   "knowledge_id": "web-frameworks",
+   "reason": "导入 FastAPI。",
+   "weight": 0.7,
+   "match": "prefix"
+  },
+  {
+   "id": "django",
+   "predicate": "import",
+   "value": "django",
+   "knowledge_id": "web-frameworks",
+   "reason": "导入 Django。",
+   "weight": 0.7,
+   "match": "prefix"
+  },
+  {
+   "id": "numpy",
+   "predicate": "call",
+   "value": "numpy",
+   "knowledge_id": "data-analysis",
+   "reason": "调用 NumPy。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "pandas",
+   "predicate": "call",
+   "value": "pandas",
+   "knowledge_id": "data-analysis",
+   "reason": "调用 pandas。",
+   "weight": 0.9,
+   "match": "prefix"
+  },
+  {
+   "id": "celery",
+   "predicate": "import",
+   "value": "celery",
+   "knowledge_id": "task-queue",
+   "reason": "导入 Celery。",
+   "weight": 0.7,
+   "match": "prefix"
+  },
+  {
+   "id": "get-logger",
+   "predicate": "call",
+   "value": "logging.getLogger",
+   "knowledge_id": "logging",
+   "reason": "创建模块级 logger。",
+   "weight": 0.9
+  },
+  {
+   "id": "logger-call",
+   "predicate": "call",
+   "value": "logger",
+   "knowledge_id": "logging",
+   "reason": "输出日志。",
+   "weight": 0.85,
+   "match": "prefix"
+  },
+  {
+   "id": "test-function",
+   "predicate": "syntax",
+   "value": "TestFunction",
+   "knowledge_id": "unit-testing",
+   "reason": "pytest 测试函数。",
+   "weight": 0.95
+  },
+  {
+   "id": "pytest-raises",
+   "predicate": "call",
+   "value": "pytest.raises",
+   "knowledge_id": "unit-testing",
+   "reason": "断言抛出异常。",
+   "weight": 0.9
+  },
+  {
+   "id": "assert",
+   "predicate": "syntax",
+   "value": "Assert",
+   "knowledge_id": "unit-testing",
+   "reason": "使用 assert 断言。",
+   "weight": 0.4
+  },
+  {
+   "id": "pytest-fixture",
+   "predicate": "decorator",
+   "value": "pytest.fixture",
+   "knowledge_id": "test-fixtures",
+   "reason": "定义 pytest 夹具。",
+   "weight": 0.95
+  },
+  {
+   "id": "pytest-parametrize",
+   "predicate": "decorator",
+   "value": "pytest.mark.parametrize",
+   "knowledge_id": "test-fixtures",
+   "reason": "参数化测试。",
+   "weight": 0.95
+  },
+  {
+   "id": "pathlib",
+   "predicate": "call",
+   "value": "pathlib.Path",
+   "knowledge_id": "pathlib-files",
+   "reason": "使用 pathlib.Path。",
+   "weight": 0.85
+  },
+  {
+   "id": "open",
+   "predicate": "call",
+   "value": "open",
+   "knowledge_id": "pathlib-files",
+   "reason": "打开文件读写。",
+   "weight": 0.7
+  },
+  {
+   "id": "perf-counter",
+   "predicate": "call",
+   "value": "time.perf_counter",
+   "knowledge_id": "performance-timing",
+   "reason": "用 perf_counter 计时。",
+   "weight": 0.9
+  }
+ ],
+ "edges": [
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "comprehensions",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "exceptions",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "type-hints",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "regex",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "datetime-handling",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "decimal-money",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "walrus",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "pattern-matching",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "oop-basics",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "lambda-functional",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "recursion",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "json-serialization",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "logging",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "pathlib-files",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "hash-collections",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "unit-testing",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "performance-timing",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "exceptions",
+   "dependent_id": "custom-exceptions",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "custom-exceptions",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "inheritance",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "inheritance",
+   "dependent_id": "abstract-classes",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "dataclasses",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "type-hints",
+   "dependent_id": "dataclasses",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.4
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "properties",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "dunder-methods",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "class-methods",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "enums",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "lambda-functional",
+   "dependent_id": "closures",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "closures",
+   "dependent_id": "decorators",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "comprehensions",
+   "dependent_id": "generators",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "exceptions",
+   "dependent_id": "context-managers",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "generators",
+   "dependent_id": "context-managers",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "decorators",
+   "dependent_id": "memoization",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "lambda-functional",
+   "dependent_id": "itertools-functools",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "threading-locks",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "context-managers",
+   "dependent_id": "threading-locks",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "generators",
+   "dependent_id": "asyncio",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "exceptions",
+   "dependent_id": "asyncio",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.4
+  },
+  {
+   "prerequisite_id": "asyncio",
+   "dependent_id": "async-generators",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "generators",
+   "dependent_id": "async-generators",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "threading-locks",
+   "dependent_id": "multiprocessing",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "sorting",
+   "dependent_id": "binary-search",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "recursion",
+   "dependent_id": "sorting",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "hash-collections",
+   "dependent_id": "graph-traversal",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "recursion",
+   "dependent_id": "graph-traversal",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "graph-traversal",
+   "dependent_id": "shortest-path",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "heap-priority-queue",
+   "dependent_id": "shortest-path",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "recursion",
+   "dependent_id": "dynamic-programming",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "memoization",
+   "dependent_id": "dynamic-programming",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "abstract-classes",
+   "dependent_id": "strategy-pattern",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "class-methods",
+   "dependent_id": "factory-pattern",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "inheritance",
+   "dependent_id": "factory-pattern",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "closures",
+   "dependent_id": "observer-pattern",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "observer-pattern",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "abstract-classes",
+   "dependent_id": "repository-pattern",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "enums",
+   "dependent_id": "state-machine",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "repository-pattern",
+   "dependent_id": "layered-architecture",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "dependency-injection",
+   "dependent_id": "layered-architecture",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "dependency-injection",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "decorators",
+   "dependent_id": "retry-resilience",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "exceptions",
+   "dependent_id": "retry-resilience",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "observer-pattern",
+   "dependent_id": "domain-events",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "dataclasses",
+   "dependent_id": "domain-events",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.4
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "sqlite",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "context-managers",
+   "dependent_id": "sqlite",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "sqlite",
+   "dependent_id": "sqlalchemy",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "oop-basics",
+   "dependent_id": "sqlalchemy",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "redis",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "json-serialization",
+   "dependent_id": "http-clients",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "http-clients",
+   "dependent_id": "web-frameworks",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "decorators",
+   "dependent_id": "web-frameworks",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.6
+  },
+  {
+   "prerequisite_id": "python-basics",
+   "dependent_id": "data-analysis",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "redis",
+   "dependent_id": "task-queue",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "decorators",
+   "dependent_id": "task-queue",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.5
+  },
+  {
+   "prerequisite_id": "unit-testing",
+   "dependent_id": "test-fixtures",
+   "source": "内置目录",
+   "status": "confirmed"
+  },
+  {
+   "prerequisite_id": "decorators",
+   "dependent_id": "test-fixtures",
+   "source": "内置目录",
+   "status": "confirmed",
+   "weight": 0.4
+  }
+ ]
+}

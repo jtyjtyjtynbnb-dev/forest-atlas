@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#12263A;font:13px "Segoe UI","Microsoft YaHei",sans-serif;background:transparent}
+button,select{font:inherit;background:#fff;border:1px solid #CBD5E1;border-radius:6px;padding:5px 10px;color:#0F4C47;cursor:pointer}
+button:hover{border-color:#0F766E}button:focus-visible,select:focus-visible{outline:3px solid #99F6E4;outline-offset:1px}
+.shell{border:1px solid #D9E2DF;border-radius:12px;overflow:hidden;background:#fff}
+.toolbar{padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #E5ECE9}
+.toolbar strong{margin-right:auto;font-size:14px}.count{color:#64748B;font-weight:400;margin-left:6px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.canvas{position:relative;overflow:hidden;background-color:#F8FAF9;background-image:radial-gradient(#DCE5E1 1px,transparent 1px);background-size:22px 22px}
+svg{display:block;width:100%;touch-action:none;cursor:grab}
+.node{cursor:pointer}.node rect.card{fill:#fff;stroke:#CBD5E1;stroke-width:1.2}
+.node.dim{opacity:.25}.node.selected rect.card{stroke:#0F766E;stroke-width:2.6}.node.focus rect.card{stroke:#0F766E;stroke-dasharray:4 3;stroke-width:2}
+.node:focus{outline:none}.node:focus rect.card{stroke:#B45309;stroke-width:2.4}
+.node .t{font-size:12.5px;font-weight:600;fill:#12263A}.node .s{font-size:10.5px;fill:#64748B}
+.risk-high{fill:#DC2626}.risk-medium{fill:#F59E0B}.risk-low{fill:#94A3B8}
+.edge{fill:none;stroke:#94A3B8;stroke-width:1.2;opacity:.45;pointer-events:none}
+.edge.import{stroke-dasharray:5 4}.edge.inherits{stroke:#2563EB;stroke-width:2}.edge.manual{stroke:#C2410C;stroke-dasharray:2 3;stroke-width:1.6}
+.edge.prerequisite{stroke:#0F766E}.edge.active{opacity:1;stroke-width:2.2}.edge.faded{opacity:.08}
+aside{overflow:auto;padding:16px 18px;border-left:1px solid #E5ECE9}
+aside h2{font-size:16px;overflow-wrap:anywhere;margin:4px 0 8px}aside p{line-height:1.6;color:#475569;overflow-wrap:anywhere;margin:6px 0}
+.eyebrow{color:#0F766E;font-size:11px;letter-spacing:.08em;font-weight:700}
+.chip{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;margin:2px 4px 2px 0;background:#ECFDF5;color:#065F46}
+.chip.biz{background:#FFF7ED;color:#9A3412}.chip.warn{background:#FEF2F2;color:#991B1B}
+.legend{border-top:1px solid #E5ECE9;padding:8px 14px;font-size:11.5px;color:#64748B;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.legend b{display:inline-block;width:22px;border-top:2px solid #94A3B8;margin-right:4px;vertical-align:3px}
+.note{background:#FFFBEB;color:#92400E;padding:6px 14px;font-size:12px;border-bottom:1px solid #FDE68A}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #E5ECE9;max-height:300px}}
+</style></head><body><div class="shell">
+<div class="toolbar"><strong id="title"></strong><select id="choose" aria-label="定位节点"><option value="">定位节点…</option></select>
+<button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">+</button><button id="fit">适应画布</button></div>
+<div id="note" class="note" hidden></div>
+<div class="workspace"><div class="canvas"><svg role="img" aria-label="交互图谱" id="graph"><defs>
+<marker id="a-default" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#94A3B8"/></marker>
+<marker id="a-inherits" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L12 6L0 12Z" fill="#fff" stroke="#2563EB" stroke-width="1.5"/></marker>
+<marker id="a-manual" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="a-prerequisite" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0F766E"/></marker>
+</defs><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg></div>
+<aside id="detail" aria-live="polite"><span class="eyebrow">使用提示</span><h2>点击节点查看详情</h2>
+<p>从左到右按依赖分层：左侧是被依赖的基础，右侧是依赖它们的上层代码（知识森林中左侧为前置知识）。</p>
+<p>选中节点会高亮直接关系；滚轮缩放，拖动空白处平移，拖动节点可微调位置。</p></aside></div>
+<div class="legend" id="legend"></div></div>
+<script>
+const data=__GRAPH_DATA__;
+const W=210,H=46,NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('graph'),viewport=document.getElementById('viewport'),layer=document.getElementById('nodes'),edgeLayer=document.getElementById('edges'),detail=document.getElementById('detail'),choose=document.getElementById('choose');
+svg.style.height=(data.height||560)+'px';detail.style.height=(data.height||560)+'px';
+const byId=new Map(data.nodes.map(n=>[n.id,n])),groups=new Map(),lines=[];
+let camera={x:0,y:0,k:1},gesture=null,moved=false;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short=(s,n)=>{s=String(s??'');return s.length>n?s.slice(0,n-1)+'…':s};
+const num=(v,d=1)=>Number(v||0).toFixed(d);
+document.getElementById('title').innerHTML=esc(data.title)+'<span class="count">'+data.nodes.length+' 个节点 · '+data.edges.length+' 条关系</span>';
+if(data.note){const n=document.getElementById('note');n.hidden=false;n.textContent=data.note}
+const kinds=[...new Map(data.nodes.map(n=>[n.kind,[n.kindLabel,n.color]])).values()];
+const edgeKinds=[...new Set(data.edges.map(e=>e.kind))];
+const EDGE_LABEL={call:'调用',import:'导入',inherits:'继承',manual:'人工补充',prerequisite:'前置 → 后续'};
+const EDGE_STYLE={call:'border-top:2px solid #94A3B8',import:'border-top:2px dashed #94A3B8',inherits:'border-top:2px solid #2563EB',manual:'border-top:2px dotted #C2410C',prerequisite:'border-top:2px solid #0F766E'};
+document.getElementById('legend').innerHTML=kinds.map(([l,c])=>'<span><i style="background:'+esc(c)+'"></i>'+esc(l)+'</span>').join('')+edgeKinds.map(k=>'<span><b style="'+(EDGE_STYLE[k]||'')+'"></b>'+esc(EDGE_LABEL[k]||k)+'</span>').join('')+'<span>圆点大小 = 重要度</span>';
+for(const n of data.nodes){
+  n.initial={x:n.x,y:n.y};
+  const g=document.createElementNS(NS,'g');g.classList.add('node');if(n.focus)g.classList.add('focus');g.dataset.id=n.id;g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.full);
+  const r=4+8*(n.size||0);
+  const risk=n.riskLevel?'<circle class="risk-'+esc(n.riskLevel)+'" cx="'+(W-10)+'" cy="10" r="4"><title>'+esc(n.risk)+'</title></circle>':'';
+  g.innerHTML='<title>'+esc(n.full+' · '+n.sub)+'</title><rect class="card" width="'+W+'" height="'+H+'" rx="8"/><rect width="4" height="'+H+'" rx="2" fill="'+esc(n.color)+'"/>'+
+    '<circle cx="20" cy="'+(H/2)+'" r="'+r.toFixed(1)+'" fill="'+esc(n.color)+'" fill-opacity=".85"/>'+
+    '<text class="t" x="36" y="20">'+esc(short(n.label,22))+'</text><text class="s" x="36" y="36">'+esc(short(n.kindLabel+' · 难度 '+num(n.difficulty)+' · '+n.sub,30))+'</text>'+risk;
+  layer.appendChild(g);groups.set(n.id,g);
+  const o=document.createElement('option');o.value=n.id;o.textContent=n.full;choose.appendChild(o);
+}
+for(const e of data.edges){if(!byId.has(e.source)||!byId.has(e.target))continue;const p=document.createElementNS(NS,'path');p.classList.add('edge',e.kind);const m=['inherits','manual','prerequisite'].includes(e.kind)?e.kind:'default';p.setAttribute('marker-end','url(#a-'+m+')');edgeLayer.appendChild(p);lines.push({e,p})}
+function route(a,b){
+  if(a===b)return 'M '+(a.x+W)+' '+(a.y+14)+' c 40 -30 40 30 0 20';
+  let x1,y1=a.y+H/2,x2,y2=b.y+H/2;
+  if(b.x>a.x+W/2){x1=a.x+W;x2=b.x}else if(b.x+W/2<a.x){x1=a.x;x2=b.x+W}else{x1=a.x+W;x2=b.x+W;const d=60;return 'M '+x1+' '+y1+' C '+(x1+d)+' '+y1+','+(x2+d)+' '+y2+','+x2+' '+y2}
+  const c=Math.max(40,Math.abs(x2-x1)/2),s=x2>x1?1:-1;return 'M '+x1+' '+y1+' C '+(x1+s*c)+' '+y1+','+(x2-s*c)+' '+y2+','+x2+' '+y2;
+}
+function paint(){viewport.setAttribute('transform','translate('+camera.x+' '+camera.y+') scale('+camera.k+')');for(const n of data.nodes)groups.get(n.id).setAttribute('transform','translate('+n.x+' '+n.y+')');for(const {e,p} of lines)p.setAttribute('d',route(byId.get(e.source),byId.get(e.target)))}
+function chips(items,cls){return items.map(t=>'<span class="chip '+(cls||'')+'">'+esc(t)+'</span>').join('')}
+function describe(n){
+  let h='<span class="eyebrow">'+esc(n.kindLabel)+'</span><h2>'+esc(n.full)+'</h2><p>'+esc(n.sub)+'</p>';
+  if(n.kind==='knowledge'||n.kind==='business'){
+    h+='<p>难度 '+esc(n.difficulty)+' / 5 · 建议 '+esc(n.minutes)+' 分钟 · 关联代码 '+esc(n.mapped)+' 处</p>';
+    if(n.description)h+='<p>'+esc(n.description)+'</p>';
+    h+='<p><strong>前置知识</strong><br>'+(n.prerequisites.length?chips(n.prerequisites):'无')+'</p>';
+    if(n.examples.length)h+='<p><strong>代码示例</strong><br>'+n.examples.map(esc).join('<br>')+'</p>';
+    return h;
+  }
+  h+='<p>阅读难度 '+num(n.difficulty)+' / 5 · 圈复杂度 '+esc(n.complexity)+' · '+esc(n.loc)+' 行</p>';
+  if(n.risk)h+='<p>'+chips([n.risk],'warn')+'</p>';
+  h+='<p><strong>涉及知识</strong><br>'+(n.knowledge.length?n.knowledge.map(k=>'<span class="chip '+(k.business?'biz':'')+'">'+esc(k.name)+' '+Math.round(k.confidence*100)+'%</span>').join(''):'暂无达到阈值的知识映射')+'</p>';
+  const out=lines.filter(l=>l.e.source===n.id).length,inn=lines.filter(l=>l.e.target===n.id).length;
+  h+='<p>依赖 '+out+' 个 · 被依赖 '+inn+' 个（当前视图内）</p><p style="color:#94A3B8">在页面下方「节点详情」中查看源码、风险因素并添加备注。</p>';
+  return h;
+}
+function select(id){
+  choose.value=id;const n=byId.get(id);if(!n)return;
+  const near=new Set([id]);for(const {e} of lines){if(e.source===id)near.add(e.target);if(e.target===id)near.add(e.source)}
+  for(const [k,g] of groups){g.classList.toggle('selected',k===id);g.classList.toggle('dim',!near.has(k))}
+  for(const {e,p} of lines){const on=e.source===id||e.target===id;p.classList.toggle('active',on);p.classList.toggle('faded',!on)}
+  detail.innerHTML=describe(n);
+}
+function clear(){for(const g of groups.values())g.classList.remove('selected','dim');for(const {p} of lines)p.classList.remove('active','faded')}
+function fit(){if(!data.nodes.length)return;const xs=data.nodes.map(n=>n.x),ys=data.nodes.map(n=>n.y);const minX=Math.min(...xs),minY=Math.min(...ys),w=Math.max(...xs)+W-minX,h=Math.max(...ys)+H-minY;const r=svg.getBoundingClientRect();if(!r.width)return;camera.k=Math.max(.15,Math.min(1.1,(r.width-40)/w,(r.height-40)/h));camera.x=(r.width-w*camera.k)/2-minX*camera.k;camera.y=(r.height-h*camera.k)/2-minY*camera.k;paint()}
+function zoom(f,x,y){const k=Math.max(.1,Math.min(3,camera.k*f));camera.x=x-(x-camera.x)*k/camera.k;camera.y=y-(y-camera.y)*k/camera.k;camera.k=k;paint()}
+svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;const g=e.target.closest('.node'),n=g?byId.get(g.dataset.id):null;gesture={id:e.pointerId,node:n,x:e.clientX,y:e.clientY,ox:n?n.x:camera.x,oy:n?n.y:camera.y};moved=false;svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;moved=moved||Math.abs(dx)+Math.abs(dy)>3;if(gesture.node){gesture.node.x=gesture.ox+dx/camera.k;gesture.node.y=gesture.oy+dy/camera.k}else{camera.x=gesture.ox+dx;camera.y=gesture.oy+dy}paint()});
+svg.addEventListener('pointerup',e=>{if(!moved){gesture?.node?select(gesture.node.id):clear()}gesture=null;if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId)});
+svg.addEventListener('pointercancel',()=>gesture=null);
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY<0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+layer.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(g.dataset.id)}});
+choose.addEventListener('change',()=>choose.value?select(choose.value):clear());
+document.getElementById('in').onclick=()=>zoom(1.2,svg.clientWidth/2,svg.clientHeight/2);
+document.getElementById('out').onclick=()=>zoom(1/1.2,svg.clientWidth/2,svg.clientHeight/2);
+document.getElementById('fit').onclick=()=>{data.nodes.forEach(n=>Object.assign(n,n.initial));fit()};
+new ResizeObserver(fit).observe(svg);
+paint();fit();const f=data.nodes.find(n=>n.focus);if(f)select(f.id);
+</script></body></html>

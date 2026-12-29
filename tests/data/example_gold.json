@@ -1,0 +1,982 @@
+[
+ {
+  "node": "bookstore.errors",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "BookstoreError",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "BookstoreError",
+  "knowledge_id": "oop-basics"
+ },
+ {
+  "node": "BookstoreError.__init__",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "OutOfStockError",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "OutOfStockError",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "OutOfStockError.__init__",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "OrderNotFoundError",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "OrderNotFoundError",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "InvalidCouponError",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "InvalidCouponError",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "RefundError",
+  "knowledge_id": "custom-exceptions"
+ },
+ {
+  "node": "RefundError",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "bookstore.events",
+  "knowledge_id": "observer-pattern"
+ },
+ {
+  "node": "bookstore.events",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "bookstore.events",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "OrderEvent",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "OrderEvent",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "EventBus",
+  "knowledge_id": "observer-pattern"
+ },
+ {
+  "node": "EventBus",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "EventBus",
+  "knowledge_id": "hash-collections"
+ },
+ {
+  "node": "EventBus.__init__",
+  "knowledge_id": "hash-collections"
+ },
+ {
+  "node": "EventBus.subscribe",
+  "knowledge_id": "observer-pattern"
+ },
+ {
+  "node": "EventBus.subscribe",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "EventBus.on",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "EventBus.on",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "EventBus.publish",
+  "knowledge_id": "observer-pattern"
+ },
+ {
+  "node": "EventBus.publish",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "EventBus.publish",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "bookstore.inventory",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "bookstore.inventory",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "bookstore.inventory",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "Inventory",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "Inventory",
+  "knowledge_id": "generators"
+ },
+ {
+  "node": "Inventory.__init__",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.__init__",
+  "knowledge_id": "hash-collections"
+ },
+ {
+  "node": "Inventory.restock",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.restock",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "Inventory.restock",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "Inventory.available",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.reserve",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.reserve",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "Inventory.release",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.fulfil",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "Inventory.reservation",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "Inventory.reservation",
+  "knowledge_id": "generators"
+ },
+ {
+  "node": "Inventory.reservation",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "Inventory.iter_low_stock",
+  "knowledge_id": "generators"
+ },
+ {
+  "node": "Inventory.iter_low_stock",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "bookstore.models",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "bookstore.models",
+  "knowledge_id": "enums"
+ },
+ {
+  "node": "bookstore.models",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "bookstore.models",
+  "knowledge_id": "regex"
+ },
+ {
+  "node": "bookstore.models",
+  "knowledge_id": "decimal-money"
+ },
+ {
+  "node": "utc_now",
+  "knowledge_id": "datetime-handling"
+ },
+ {
+  "node": "OrderStatus",
+  "knowledge_id": "enums"
+ },
+ {
+  "node": "OrderStatus",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "OrderStatus.can_transition",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "Money",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "Money",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money",
+  "knowledge_id": "decimal-money"
+ },
+ {
+  "node": "Money",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "Money.of",
+  "knowledge_id": "decimal-money"
+ },
+ {
+  "node": "Money.of",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "Money.__add__",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money.__sub__",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money.__mul__",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money.__lt__",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money.__str__",
+  "knowledge_id": "dunder-methods"
+ },
+ {
+  "node": "Money._check_currency",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "Book",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "Book",
+  "knowledge_id": "regex"
+ },
+ {
+  "node": "Book.__post_init__",
+  "knowledge_id": "regex"
+ },
+ {
+  "node": "Book.__post_init__",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "OrderLine",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "OrderLine",
+  "knowledge_id": "properties"
+ },
+ {
+  "node": "OrderLine.subtotal",
+  "knowledge_id": "properties"
+ },
+ {
+  "node": "Order",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "Order",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "Order",
+  "knowledge_id": "json-serialization"
+ },
+ {
+  "node": "Order",
+  "knowledge_id": "properties"
+ },
+ {
+  "node": "Order.total",
+  "knowledge_id": "properties"
+ },
+ {
+  "node": "Order.transition",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "Order.transition",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "Order.to_json",
+  "knowledge_id": "json-serialization"
+ },
+ {
+  "node": "Order.to_json",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "Order.from_json",
+  "knowledge_id": "json-serialization"
+ },
+ {
+  "node": "Order.from_json",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "Order.from_json",
+  "knowledge_id": "datetime-handling"
+ },
+ {
+  "node": "bookstore.pricing",
+  "knowledge_id": "strategy-pattern"
+ },
+ {
+  "node": "bookstore.pricing",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "bookstore.pricing",
+  "knowledge_id": "abstract-classes"
+ },
+ {
+  "node": "bookstore.pricing",
+  "knowledge_id": "memoization"
+ },
+ {
+  "node": "DiscountStrategy",
+  "knowledge_id": "abstract-classes"
+ },
+ {
+  "node": "DiscountStrategy",
+  "knowledge_id": "strategy-pattern"
+ },
+ {
+  "node": "DiscountStrategy.discount",
+  "knowledge_id": "abstract-classes"
+ },
+ {
+  "node": "NoDiscount",
+  "knowledge_id": "strategy-pattern"
+ },
+ {
+  "node": "NoDiscount",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "PercentageCoupon",
+  "knowledge_id": "strategy-pattern"
+ },
+ {
+  "node": "PercentageCoupon",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "PercentageCoupon.__init__",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "PercentageCoupon.discount",
+  "knowledge_id": "datetime-handling"
+ },
+ {
+  "node": "PercentageCoupon.discount",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "FixedAmountCoupon",
+  "knowledge_id": "strategy-pattern"
+ },
+ {
+  "node": "FixedAmountCoupon",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "CouponFactory",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "CouponFactory",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "CouponFactory",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "CouponFactory.register",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "CouponFactory.register",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "CouponFactory.register",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "CouponFactory.register",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "CouponFactory.create",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "CouponFactory.create",
+  "knowledge_id": "class-methods"
+ },
+ {
+  "node": "CouponFactory.create",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "percentage_from_code",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "percentage_from_code",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "fixed_from_code",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "fixed_from_code",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "tax_rate",
+  "knowledge_id": "memoization"
+ },
+ {
+  "node": "bookstore.repository",
+  "knowledge_id": "repository-pattern"
+ },
+ {
+  "node": "bookstore.repository",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "bookstore.repository",
+  "knowledge_id": "abstract-classes"
+ },
+ {
+  "node": "OrderRepository",
+  "knowledge_id": "repository-pattern"
+ },
+ {
+  "node": "OrderRepository",
+  "knowledge_id": "abstract-classes"
+ },
+ {
+  "node": "InMemoryOrderRepository",
+  "knowledge_id": "repository-pattern"
+ },
+ {
+  "node": "InMemoryOrderRepository",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "InMemoryOrderRepository.get",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "InMemoryOrderRepository.list_by_status",
+  "knowledge_id": "comprehensions"
+ },
+ {
+  "node": "SqliteOrderRepository",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "SqliteOrderRepository",
+  "knowledge_id": "repository-pattern"
+ },
+ {
+  "node": "SqliteOrderRepository",
+  "knowledge_id": "inheritance"
+ },
+ {
+  "node": "SqliteOrderRepository.__init__",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "SqliteOrderRepository.save",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "SqliteOrderRepository.save",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "SqliteOrderRepository.get",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "SqliteOrderRepository.get",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "SqliteOrderRepository.list_by_status",
+  "knowledge_id": "comprehensions"
+ },
+ {
+  "node": "SqliteOrderRepository.iter_rows",
+  "knowledge_id": "sqlite"
+ },
+ {
+  "node": "SqliteOrderRepository.iter_rows",
+  "knowledge_id": "generators"
+ },
+ {
+  "node": "SqliteOrderRepository.iter_rows",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "SqliteOrderRepository.iter_rows",
+  "knowledge_id": "walrus"
+ },
+ {
+  "node": "bookstore.search",
+  "knowledge_id": "binary-search"
+ },
+ {
+  "node": "bookstore.search",
+  "knowledge_id": "sorting"
+ },
+ {
+  "node": "bookstore.search",
+  "knowledge_id": "dynamic-programming"
+ },
+ {
+  "node": "bookstore.search",
+  "knowledge_id": "recursion"
+ },
+ {
+  "node": "binary_search_price",
+  "knowledge_id": "binary-search"
+ },
+ {
+  "node": "books_in_price_range",
+  "knowledge_id": "binary-search"
+ },
+ {
+  "node": "books_in_price_range",
+  "knowledge_id": "sorting"
+ },
+ {
+  "node": "books_in_price_range",
+  "knowledge_id": "lambda-functional"
+ },
+ {
+  "node": "merge_sort_by_title",
+  "knowledge_id": "sorting"
+ },
+ {
+  "node": "merge_sort_by_title",
+  "knowledge_id": "recursion"
+ },
+ {
+  "node": "edit_distance",
+  "knowledge_id": "dynamic-programming"
+ },
+ {
+  "node": "fuzzy_title_search",
+  "knowledge_id": "sorting"
+ },
+ {
+  "node": "fuzzy_title_search",
+  "knowledge_id": "lambda-functional"
+ },
+ {
+  "node": "fuzzy_title_search",
+  "knowledge_id": "comprehensions"
+ },
+ {
+  "node": "recommend_bundle",
+  "knowledge_id": "dynamic-programming"
+ },
+ {
+  "node": "recommend_bundle",
+  "knowledge_id": "memoization"
+ },
+ {
+  "node": "recommend_bundle",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "recommend_bundle.best",
+  "knowledge_id": "dynamic-programming"
+ },
+ {
+  "node": "recommend_bundle.best",
+  "knowledge_id": "recursion"
+ },
+ {
+  "node": "recommend_bundle.best",
+  "knowledge_id": "memoization"
+ },
+ {
+  "node": "bookstore.shipping",
+  "knowledge_id": "graph-traversal"
+ },
+ {
+  "node": "bookstore.shipping",
+  "knowledge_id": "shortest-path"
+ },
+ {
+  "node": "bookstore.shipping",
+  "knowledge_id": "asyncio"
+ },
+ {
+  "node": "Shipment",
+  "knowledge_id": "dataclasses"
+ },
+ {
+  "node": "reachable_warehouses",
+  "knowledge_id": "graph-traversal"
+ },
+ {
+  "node": "reachable_warehouses",
+  "knowledge_id": "hash-collections"
+ },
+ {
+  "node": "has_cycle",
+  "knowledge_id": "graph-traversal"
+ },
+ {
+  "node": "has_cycle",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "has_cycle",
+  "knowledge_id": "recursion"
+ },
+ {
+  "node": "has_cycle.visit",
+  "knowledge_id": "graph-traversal"
+ },
+ {
+  "node": "has_cycle.visit",
+  "knowledge_id": "recursion"
+ },
+ {
+  "node": "shortest_route",
+  "knowledge_id": "shortest-path"
+ },
+ {
+  "node": "shortest_route",
+  "knowledge_id": "heap-priority-queue"
+ },
+ {
+  "node": "plan_shipment",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "fetch_tracking",
+  "knowledge_id": "asyncio"
+ },
+ {
+  "node": "track_all",
+  "knowledge_id": "asyncio"
+ },
+ {
+  "node": "poll_tracking",
+  "knowledge_id": "async-generators"
+ },
+ {
+  "node": "poll_tracking",
+  "knowledge_id": "asyncio"
+ },
+ {
+  "node": "bookstore.service",
+  "knowledge_id": "layered-architecture"
+ },
+ {
+  "node": "bookstore.service",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "PaymentGateway.charge",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "PaymentGateway.refund",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "OrderService",
+  "knowledge_id": "layered-architecture"
+ },
+ {
+  "node": "OrderService",
+  "knowledge_id": "dependency-injection"
+ },
+ {
+  "node": "OrderService",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "OrderService",
+  "knowledge_id": "retry-resilience"
+ },
+ {
+  "node": "OrderService",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "OrderService.__init__",
+  "knowledge_id": "dependency-injection"
+ },
+ {
+  "node": "OrderService.__init__",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "OrderService.__init__",
+  "knowledge_id": "itertools-functools"
+ },
+ {
+  "node": "OrderService._next_order_id",
+  "knowledge_id": "threading-locks"
+ },
+ {
+  "node": "OrderService.place_order",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "OrderService.place_order",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "OrderService.place_order",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "OrderService.place_order",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "OrderService.place_order",
+  "knowledge_id": "factory-pattern"
+ },
+ {
+  "node": "OrderService.pay",
+  "knowledge_id": "retry-resilience"
+ },
+ {
+  "node": "OrderService.pay",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "OrderService.pay",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "OrderService.pay",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "OrderService.ship",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "OrderService.ship",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "OrderService.refund",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "OrderService.refund",
+  "knowledge_id": "state-machine"
+ },
+ {
+  "node": "OrderService.refund",
+  "knowledge_id": "domain-events"
+ },
+ {
+  "node": "bookstore.utils",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "bookstore.utils",
+  "knowledge_id": "type-hints"
+ },
+ {
+  "node": "bookstore.utils",
+  "knowledge_id": "retry-resilience"
+ },
+ {
+  "node": "timed",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "timed",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "timed",
+  "knowledge_id": "performance-timing"
+ },
+ {
+  "node": "timed.wrapper",
+  "knowledge_id": "performance-timing"
+ },
+ {
+  "node": "timed.wrapper",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "timed.wrapper",
+  "knowledge_id": "logging"
+ },
+ {
+  "node": "retry",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "retry",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "retry",
+  "knowledge_id": "retry-resilience"
+ },
+ {
+  "node": "retry",
+  "knowledge_id": "type-hints"
+ },
+ {
+  "node": "retry.decorate",
+  "knowledge_id": "decorators"
+ },
+ {
+  "node": "retry.decorate",
+  "knowledge_id": "closures"
+ },
+ {
+  "node": "retry.decorate.wrapper",
+  "knowledge_id": "retry-resilience"
+ },
+ {
+  "node": "retry.decorate.wrapper",
+  "knowledge_id": "exceptions"
+ },
+ {
+  "node": "tests.conftest",
+  "knowledge_id": "test-fixtures"
+ },
+ {
+  "node": "catalog_books",
+  "knowledge_id": "test-fixtures"
+ },
+ {
+  "node": "service",
+  "knowledge_id": "test-fixtures"
+ },
+ {
+  "node": "one_line",
+  "knowledge_id": "test-fixtures"
+ },
+ {
+  "node": "tests.test_algorithms",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_merge_sort_is_stable",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_edit_distance",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_recommend_bundle_respects_budget",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_bfs_and_cycle_detection",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_track_all_runs_concurrently",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_track_all_runs_concurrently",
+  "knowledge_id": "asyncio"
+ },
+ {
+  "node": "tests.test_order_flow",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "tests.test_order_flow",
+  "knowledge_id": "test-fixtures"
+ },
+ {
+  "node": "test_place_order_applies_coupon_and_reserves_stock",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_out_of_stock_releases_reservation",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_out_of_stock_releases_reservation",
+  "knowledge_id": "context-managers"
+ },
+ {
+  "node": "test_pay_ship_and_refund_flow",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_refund_requires_payment",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_binary_search_price",
+  "knowledge_id": "unit-testing"
+ },
+ {
+  "node": "test_binary_search_price",
+  "knowledge_id": "test-fixtures"
+ }
+]
